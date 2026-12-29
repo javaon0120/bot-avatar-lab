@@ -236,7 +236,7 @@ function answer(word, attempt) {
 
 ## Быстрый старт
 
-Понадобятся [Node.js 22+](https://nodejs.org/), современный браузер и ИИ-агент, способный выполнять локальные команды.
+Понадобятся [Node.js 22.20+](https://nodejs.org/) + [Git](https://git-scm.com/), современный браузер и ИИ-агент, способный выполнять локальные команды.
 
 **1. Установите навык из папки проекта**
 
@@ -246,7 +246,9 @@ npx skills add javaon0120/bot-avatar-lab
 
 В терминале выберите **Project** или **Global**. В **Universal** входят Codex, Cursor, OpenCode и Gemini CLI. Пробелом отметьте другие инструменты, например Claude Code, и нажмите Enter.
 
-[Скачать v1.9.0](https://github.com/javaon0120/bot-avatar-lab/releases/tag/v1.9.0) · [OpenCode ZIP](https://github.com/javaon0120/bot-avatar-lab/releases/download/v1.9.0/Bot-Avatar-Lab-v1.9.0.zip) · [Plugin ZIP](https://github.com/javaon0120/bot-avatar-lab/releases/download/v1.9.0/avatar-animator-plugin-v1.9.0.zip)
+Если Git недоступен или клонирование не удалось, распакуйте [ZIP навыка](https://github.com/javaon0120/bot-avatar-lab/releases/download/v1.10.0/bot-avatar-lab-skill-v1.10.0.zip) и скопируйте `avatar-animator` в `.agents/skills/` проекта (для Claude Code — `.claude/skills/`).
+
+[Скачать v1.10.0](https://github.com/javaon0120/bot-avatar-lab/releases/tag/v1.10.0) · [OpenCode ZIP](https://github.com/javaon0120/bot-avatar-lab/releases/download/v1.10.0/Bot-Avatar-Lab-v1.10.0.zip) · [Plugin ZIP](https://github.com/javaon0120/bot-avatar-lab/releases/download/v1.10.0/avatar-animator-plugin-v1.10.0.zip)
 
 **2. Начните новый диалог с агентом в том же проекте и откройте холст**
 
@@ -260,7 +262,7 @@ npx skills add javaon0120/bot-avatar-lab
 
 ## Документация
 
-[Справочник на английском](skills/avatar-animator/SKILL.md) · [Руководство на китайском](skills/avatar-animator/README.md) · [skills.sh](https://skills.sh/javaon0120/bot-avatar-lab/avatar-animator) · [Сообщить о проблеме](https://github.com/javaon0120/bot-avatar-lab/issues)
+[Справочник на английском](skills/avatar-animator/SKILL.md) · [Руководство на китайском](skills/avatar-animator/README.md) · [Сообщить о проблеме](https://github.com/javaon0120/bot-avatar-lab/issues)
 
 <details>
 <summary>Совместимые клиенты и настройка</summary>

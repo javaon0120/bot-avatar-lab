@@ -236,7 +236,7 @@ function answer(word, attempt) {
 
 ## 시작하기
 
-[Node.js 22+](https://nodejs.org/) 버전, 최신 브라우저, 로컬 명령을 실행할 수 있는 AI 에이전트가 필요합니다.
+[Node.js 22.20+](https://nodejs.org/) + [Git](https://git-scm.com/) 버전, 최신 브라우저, 로컬 명령을 실행할 수 있는 AI 에이전트가 필요합니다.
 
 **1. 프로젝트 폴더에서 스킬 설치하기**
 
@@ -246,7 +246,9 @@ npx skills add javaon0120/bot-avatar-lab
 
 터미널에서 **Project**(현재 프로젝트) 또는 **Global**(전역)을 선택하세요. **Universal**에는 Codex, Cursor, OpenCode, Gemini CLI가 포함됩니다. Claude Code 등은 스페이스바로 선택하고 Enter로 확인하세요.
 
-[다운로드 v1.9.0](https://github.com/javaon0120/bot-avatar-lab/releases/tag/v1.9.0) · [OpenCode ZIP](https://github.com/javaon0120/bot-avatar-lab/releases/download/v1.9.0/Bot-Avatar-Lab-v1.9.0.zip) · [Plugin ZIP](https://github.com/javaon0120/bot-avatar-lab/releases/download/v1.9.0/avatar-animator-plugin-v1.9.0.zip)
+Git이 없거나 복제에 실패하면 [Skill ZIP](https://github.com/javaon0120/bot-avatar-lab/releases/download/v1.10.0/bot-avatar-lab-skill-v1.10.0.zip)을 풀고 `avatar-animator` 폴더를 프로젝트의 `.agents/skills/`에 복사하세요(Claude Code는 `.claude/skills/`).
+
+[다운로드 v1.10.0](https://github.com/javaon0120/bot-avatar-lab/releases/tag/v1.10.0) · [OpenCode ZIP](https://github.com/javaon0120/bot-avatar-lab/releases/download/v1.10.0/Bot-Avatar-Lab-v1.10.0.zip) · [Plugin ZIP](https://github.com/javaon0120/bot-avatar-lab/releases/download/v1.10.0/avatar-animator-plugin-v1.10.0.zip)
 
 **2. 같은 프로젝트에서 새 대화를 열고 캔버스 실행하기**
 
@@ -260,7 +262,7 @@ npx skills add javaon0120/bot-avatar-lab
 
 ## 문서
 
-[스킬 설명서(영어)](skills/avatar-animator/SKILL.md) · [사용 안내서(중국어)](skills/avatar-animator/README.md) · [skills.sh](https://skills.sh/javaon0120/bot-avatar-lab/avatar-animator) · [문제 신고](https://github.com/javaon0120/bot-avatar-lab/issues)
+[스킬 설명서(영어)](skills/avatar-animator/SKILL.md) · [사용 안내서(중국어)](skills/avatar-animator/README.md) · [문제 신고](https://github.com/javaon0120/bot-avatar-lab/issues)
 
 <details>
 <summary>지원 클라이언트와 로컬 설정</summary>

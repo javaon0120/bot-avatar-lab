@@ -14,7 +14,6 @@ const channelNames = {
   lookX:'视线 X',lookY:'视线 Y',wide:'睁大',smile:'笑眼',squint:'眯眼',blink:'闭眼',
   tilt:'倾角 °',bend:'弧度',width:'宽度',length:'长度',close:'闭合',up:'上移',out:'外移'
 }
-const draftKey='persona-studio:current:1', versionPrefix='persona-studio:version:1:'
 const byId = id => document.getElementById(id)
 const textTime = ms => (ms/1000).toFixed(2)
 
@@ -226,10 +225,6 @@ export function createEditor({readState,applyControls,select,release}) {
     }finally{applying=false}
     persist();report('项目已载入')
   }
-  function listVersions(){
-    const labels=Object.keys(localStorage).filter(k=>k.startsWith(versionPrefix)).map(k=>k.slice(versionPrefix.length))
-    return labels
-  }
   async function project({action:op,label}){
     if(op==='save'){
       await projects.snapshot(label);report(`已保存版本「${label}」`)
@@ -242,7 +237,7 @@ export function createEditor({readState,applyControls,select,release}) {
   for(const event of ['input','change','click','pointerup','keyup','dblclick'])document.addEventListener(event,persist)
   new MutationObserver(persist).observe($('#name'),{childList:true})
   install(starter,'idle')
-  const projects=AvatarPanels.createProjects({serialize,restore,draftKey,versionPrefix,listVersions})
+  const projects=AvatarPanels.createProjects({serialize,restore})
   window.addEventListener('pagehide',()=>{if(!applying)projects.flush()})
   async function init(){
     await projects.init()

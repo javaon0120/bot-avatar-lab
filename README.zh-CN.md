@@ -236,7 +236,7 @@ function answer(word, attempt) {
 
 ## 快速开始
 
-需要 [Node.js 22+](https://nodejs.org/)、现代浏览器和能执行本地命令的 AI 智能体。
+需要 [Node.js 22.20+](https://nodejs.org/) + [Git](https://git-scm.com/)、现代浏览器和能执行本地命令的 AI 智能体。
 
 **1. 在项目目录下安装技能**
 
@@ -246,7 +246,9 @@ npx skills add javaon0120/bot-avatar-lab
 
 在终端中按提示选择 **Project**（当前项目）或 **Global**（全局）。**Universal** 已包含 Codex、Cursor、OpenCode 和 Gemini CLI。需要 Claude Code 等其他工具时，按空格勾选，回车确认。
 
-[下载 v1.9.0](https://github.com/javaon0120/bot-avatar-lab/releases/tag/v1.9.0) · [OpenCode ZIP](https://github.com/javaon0120/bot-avatar-lab/releases/download/v1.9.0/Bot-Avatar-Lab-v1.9.0.zip) · [Plugin ZIP](https://github.com/javaon0120/bot-avatar-lab/releases/download/v1.9.0/avatar-animator-plugin-v1.9.0.zip)
+没有 Git 或克隆失败？下载 [Skill ZIP](https://github.com/javaon0120/bot-avatar-lab/releases/download/v1.10.0/bot-avatar-lab-skill-v1.10.0.zip) 并解压，把 `avatar-animator` 文件夹复制到项目的 `.agents/skills/` 下（Claude Code 用 `.claude/skills/`）。
+
+[下载 v1.10.0](https://github.com/javaon0120/bot-avatar-lab/releases/tag/v1.10.0) · [OpenCode ZIP](https://github.com/javaon0120/bot-avatar-lab/releases/download/v1.10.0/Bot-Avatar-Lab-v1.10.0.zip) · [Plugin ZIP](https://github.com/javaon0120/bot-avatar-lab/releases/download/v1.10.0/avatar-animator-plugin-v1.10.0.zip)
 
 **2. 在该项目中新建对话，打开画布**
 
@@ -260,7 +262,7 @@ npx skills add javaon0120/bot-avatar-lab
 
 ## 文档
 
-[技能说明（英文）](skills/avatar-animator/SKILL.md) · [中文使用指南](skills/avatar-animator/README.md) · [skills.sh](https://skills.sh/javaon0120/bot-avatar-lab/avatar-animator) · [报告问题](https://github.com/javaon0120/bot-avatar-lab/issues)
+[技能说明（英文）](skills/avatar-animator/SKILL.md) · [中文使用指南](skills/avatar-animator/README.md) · [报告问题](https://github.com/javaon0120/bot-avatar-lab/issues)
 
 <details>
 <summary>兼容的客户端与本地设置</summary>

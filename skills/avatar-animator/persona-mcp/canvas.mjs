@@ -116,7 +116,7 @@ const commands = {
 
 let queue = Promise.resolve()
 function connect() {
-  const socket = new WebSocket(`ws://${location.host}/canvas`)
+  const socket = new WebSocket(`ws://${location.host}/canvas/${document.documentElement.dataset.workspace}`)
   function focus() { if (socket.readyState === WebSocket.OPEN) socket.send('focus') }
   window.addEventListener('focus', focus)
   document.addEventListener('pointerdown', focus)

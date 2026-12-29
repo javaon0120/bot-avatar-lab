@@ -2286,7 +2286,7 @@ var require_websocket = __commonJS({
     var http = __require("http");
     var net = __require("net");
     var tls = __require("tls");
-    var { randomBytes, createHash } = __require("crypto");
+    var { randomBytes, createHash: createHash2 } = __require("crypto");
     var { Duplex, Readable } = __require("stream");
     var { URL: URL2 } = __require("url");
     var PerMessageDeflate2 = require_permessage_deflate();
@@ -2967,7 +2967,7 @@ var require_websocket = __commonJS({
           abortHandshake(websocket, socket, "Invalid Upgrade header");
           return;
         }
-        const digest = createHash("sha1").update(key + GUID).digest("base64");
+        const digest = createHash2("sha1").update(key + GUID).digest("base64");
         if (res.headers["sec-websocket-accept"] !== digest) {
           abortHandshake(websocket, socket, "Invalid Sec-WebSocket-Accept header");
           return;
@@ -3336,7 +3336,7 @@ var require_websocket_server = __commonJS({
     var EventEmitter = __require("events");
     var http = __require("http");
     var { Duplex } = __require("stream");
-    var { createHash } = __require("crypto");
+    var { createHash: createHash2 } = __require("crypto");
     var extension2 = require_extension();
     var PerMessageDeflate2 = require_permessage_deflate();
     var subprotocol2 = require_subprotocol();
@@ -3643,7 +3643,7 @@ var require_websocket_server = __commonJS({
           );
         }
         if (this._state > RUNNING) return abortHandshake(socket, 503);
-        const digest = createHash("sha1").update(key + GUID).digest("base64");
+        const digest = createHash2("sha1").update(key + GUID).digest("base64");
         const headers = [
           "HTTP/1.1 101 Switching Protocols",
           "Upgrade: websocket",
@@ -8226,7 +8226,7 @@ function isRef(value) {
 function cloneIssues(issues) {
   return issues.map((iss) => iss.path ? { ...iss, path: iss.path.slice() } : { ...iss });
 }
-function isRecursive(inst, stack, resolve) {
+function isRecursive(inst, stack, resolve2) {
   const cached2 = recursive.get(inst);
   if (cached2 !== void 0)
     return cached2 ? PROVEN : NONE;
@@ -8236,7 +8236,7 @@ function isRecursive(inst, stack, resolve) {
   let result = NONE;
   const check2 = (child) => {
     if (result !== PROVEN && child?._zod) {
-      const answer = isRecursive(child, stack, resolve);
+      const answer = isRecursive(child, stack, resolve2);
       if (answer > result)
         result = answer;
     }
@@ -8247,7 +8247,7 @@ function isRecursive(inst, stack, resolve) {
       const desc = Object.getOwnPropertyDescriptor(sh, key);
       if (spread && !desc.enumerable)
         continue;
-      const child = desc.get ? ASSUMED : desc.value?._zod ? isRecursive(desc.value, stack, resolve) : NONE;
+      const child = desc.get ? ASSUMED : desc.value?._zod ? isRecursive(desc.value, stack, resolve2) : NONE;
       if (child > answer)
         answer = child;
     }
@@ -8311,7 +8311,7 @@ function isRecursive(inst, stack, resolve) {
       break;
     // `$ZodLazy` caches its inner on the def, so a resolved edge is followed exactly
     case "lazy": {
-      const inner = def._cachedInner ?? (resolve ? inst._zod.innerType : void 0);
+      const inner = def._cachedInner ?? (resolve2 ? inst._zod.innerType : void 0);
       merge2(inner ? isRecursive(inner, stack, false) : ASSUMED);
       break;
     }
@@ -32065,7 +32065,7 @@ var init_protocol = __esm({
               return;
             }
             const pollInterval = task2.pollInterval ?? this._options?.defaultTaskPollInterval ?? 1e3;
-            await new Promise((resolve) => setTimeout(resolve, pollInterval));
+            await new Promise((resolve2) => setTimeout(resolve2, pollInterval));
             options?.signal?.throwIfAborted();
           }
         } catch (error62) {
@@ -32082,7 +32082,7 @@ var init_protocol = __esm({
        */
       request(request, resultSchema, options) {
         const { relatedRequestId, resumptionToken, onresumptiontoken, task, relatedTask } = options ?? {};
-        return new Promise((resolve, reject) => {
+        return new Promise((resolve2, reject) => {
           const earlyReject = (error62) => {
             reject(error62);
           };
@@ -32160,7 +32160,7 @@ var init_protocol = __esm({
               if (!parseResult.success) {
                 reject(parseResult.error);
               } else {
-                resolve(parseResult.data);
+                resolve2(parseResult.data);
               }
             } catch (error62) {
               reject(error62);
@@ -32422,12 +32422,12 @@ var init_protocol = __esm({
           }
         } catch {
         }
-        return new Promise((resolve, reject) => {
+        return new Promise((resolve2, reject) => {
           if (signal.aborted) {
             reject(new McpError(ErrorCode.InvalidRequest, "Request cancelled"));
             return;
           }
-          const timeoutId = setTimeout(resolve, interval);
+          const timeoutId = setTimeout(resolve2, interval);
           signal.addEventListener("abort", () => {
             clearTimeout(timeoutId);
             reject(new McpError(ErrorCode.InvalidRequest, "Request cancelled"));
@@ -35454,7 +35454,7 @@ var require_compile = __commonJS({
       const schOrFunc = root.refs[ref];
       if (schOrFunc)
         return schOrFunc;
-      let _sch = resolve.call(this, root, ref);
+      let _sch = resolve2.call(this, root, ref);
       if (_sch === void 0) {
         const schema = (_a3 = root.localRefs) === null || _a3 === void 0 ? void 0 : _a3[ref];
         const { schemaId } = this.opts;
@@ -35481,7 +35481,7 @@ var require_compile = __commonJS({
     function sameSchemaEnv(s1, s2) {
       return s1.schema === s2.schema && s1.root === s2.root && s1.baseId === s2.baseId;
     }
-    function resolve(root, ref) {
+    function resolve2(root, ref) {
       let sch;
       while (typeof (sch = this.refs[ref]) == "string")
         ref = sch;
@@ -36345,7 +36345,7 @@ var require_fast_uri = __commonJS({
       }
       return uri;
     }
-    function resolve(baseURI, relativeURI, options) {
+    function resolve2(baseURI, relativeURI, options) {
       const schemelessOptions = options ? Object.assign({ scheme: "null" }, options) : { scheme: "null" };
       const {
         parsed: baseParsed,
@@ -36736,7 +36736,7 @@ var require_fast_uri = __commonJS({
     var fastUri = {
       SCHEMES,
       normalize,
-      resolve,
+      resolve: resolve2,
       resolveComponent,
       equal,
       serialize,
@@ -41121,7 +41121,7 @@ var init_mcp = __esm({
         let task = createTaskResult.task;
         const pollInterval = task.pollInterval ?? 5e3;
         while (task.status !== "completed" && task.status !== "failed" && task.status !== "cancelled") {
-          await new Promise((resolve) => setTimeout(resolve, pollInterval));
+          await new Promise((resolve2) => setTimeout(resolve2, pollInterval));
           const updatedTask = await extra.taskStore.getTask(taskId);
           if (!updatedTask) {
             throw new McpError(ErrorCode.InternalError, `Task ${taskId} not found during polling`);
@@ -41758,12 +41758,12 @@ var init_stdio2 = __esm({
         this.onclose?.();
       }
       send(message) {
-        return new Promise((resolve) => {
+        return new Promise((resolve2) => {
           const json2 = serializeMessage(message);
           if (this._stdout.write(json2)) {
-            resolve();
+            resolve2();
           } else {
-            this._stdout.once("drain", resolve);
+            this._stdout.once("drain", resolve2);
           }
         });
       }
@@ -41965,69 +41965,141 @@ var tools = {
   }
 };
 
+// workspace.mjs
+import { createHash } from "node:crypto";
+import { resolve } from "node:path";
+import { realpathSync } from "node:fs";
+var workspace = realpathSync(process.env.BOT_AVATAR_WORKSPACE || process.cwd());
+var customRoot = Boolean(process.env.PERSONA_PROJECT_DIR);
+var projectRoot = resolve(workspace, process.env.PERSONA_PROJECT_DIR || ".bot-avatar-lab");
+var workspaceId = createHash("sha256").update(`${customRoot}:${projectRoot}`).digest("hex").slice(0, 24);
+
 // project-store.mjs
-import { mkdir, readFile, readdir, rename, writeFile, unlink, rm } from "node:fs/promises";
+import { link, lstat, mkdir, readFile, readdir, rename, writeFile, unlink, rm } from "node:fs/promises";
 import { join } from "node:path";
-import { homedir } from "node:os";
 import { randomUUID } from "node:crypto";
 var suffix = ".persona.json";
 var valid = (id2) => typeof id2 === "string" && /^[a-f0-9]{8}-(?:[a-f0-9]{4}-){3}[a-f0-9]{12}$/.test(id2);
-var read = async (path) => JSON.parse(await readFile(path, "utf8"));
+var titleOf = (value) => String(value || "").trim().slice(0, 60) || "New Project";
+function filename(title) {
+  const stem = title.normalize("NFC").replace(/[^\p{L}\p{M}\p{N}_-]+/gu, "-").replace(/^-+|-+$/g, "") || "avatar";
+  return /^(con|prn|aux|nul|com\d|lpt\d)$/i.test(stem) ? `avatar-${stem}` : stem;
+}
+async function directory(path) {
+  await mkdir(path, { recursive: true });
+  if (!(await lstat(path)).isDirectory()) throw Error("\u9879\u76EE\u76EE\u5F55\u4E0D\u80FD\u662F\u7B26\u53F7\u94FE\u63A5");
+}
+async function read(path) {
+  if (!(await lstat(path)).isFile()) throw Error("\u9879\u76EE\u4E0D\u662F\u666E\u901A\u6587\u4EF6");
+  return JSON.parse(await readFile(path, "utf8"));
+}
 async function write(path, data) {
   const tmp = path + "." + randomUUID() + ".tmp";
-  await writeFile(tmp, JSON.stringify(data, null, 2), { mode: 384 });
-  await rename(tmp, path);
+  try {
+    await writeFile(tmp, JSON.stringify(data, null, 2), { mode: 384, flag: "wx" });
+    await rename(tmp, path);
+  } finally {
+    await rm(tmp, { force: true });
+  }
 }
-function summary({ studio }) {
-  return studio;
-}
-function projectStore(root = process.env.PERSONA_PROJECT_DIR || join(homedir(), "Documents", "Avatar Animator")) {
-  const projects = join(root, "Projects"), history = join(root, "History");
+function projectStore(root = projectRoot, { legacy = customRoot } = {}) {
+  const projects = legacy ? join(root, "Projects") : root, history = join(root, legacy ? "History" : ".history");
+  const paths = /* @__PURE__ */ new Map();
   async function list(dir) {
-    await mkdir(dir, { recursive: true });
     const rows = [];
-    for (const file2 of await readdir(dir)) {
-      if (!file2.endsWith(suffix) || !valid(file2.slice(0, -suffix.length))) continue;
-      const item = summary(await read(join(dir, file2)));
-      if (item) rows.push(item);
+    if (dir === projects) paths.clear();
+    for (const entry of await readdir(dir, { withFileTypes: true })) {
+      if (!entry.isFile() || !entry.name.endsWith(suffix)) continue;
+      const path = join(dir, entry.name);
+      const { studio } = await read(path);
+      if (!valid(studio?.id)) continue;
+      if (dir === projects) {
+        if (paths.has(studio.id)) throw Error("\u9879\u76EE ID \u91CD\u590D\uFF0C\u8BF7\u68C0\u67E5\u590D\u5236\u7684\u9879\u76EE\u6587\u4EF6");
+        paths.set(studio.id, path);
+      }
+      rows.push(studio);
     }
     return rows.sort((a, b) => b.updated - a.updated);
   }
+  async function createFile(data, previous) {
+    const { id: id2, title } = data.studio;
+    const stem = legacy ? id2 : filename(title);
+    const tmp = join(projects, `.${randomUUID()}.tmp`);
+    await writeFile(tmp, JSON.stringify(data, null, 2), { mode: 384, flag: "wx" });
+    try {
+      for (let i = 1; ; i++) {
+        const target = join(projects, stem + (i === 1 ? "" : `-${i}`) + suffix);
+        if (target === previous) {
+          await rename(tmp, target);
+          return;
+        }
+        try {
+          await link(tmp, target);
+        } catch (err) {
+          if (err.code === "EEXIST") continue;
+          throw err;
+        }
+        if (previous) {
+          try {
+            await unlink(previous);
+          } catch (err) {
+            await unlink(target);
+            throw err;
+          }
+        }
+        paths.set(id2, target);
+        return;
+      }
+    } finally {
+      await rm(tmp, { force: true });
+    }
+  }
   async function run({ op, id: id2, revision, title, data, thumbnail, label: label2, version: version2 }) {
+    await directory(root);
+    if (legacy) await directory(projects);
     if (op === "list") return list(projects);
     if (op === "create") id2 = randomUUID();
     if (!valid(id2)) throw Error("\u65E0\u6548\u9879\u76EE ID");
-    const path = join(projects, id2 + suffix), dir = join(history, id2);
+    const dir = join(history, id2);
+    if (op !== "create" && !paths.has(id2)) await list(projects);
+    const path = paths.get(id2);
+    const old = op === "create" ? null : path && await read(path);
+    if (op !== "create" && old?.studio?.id !== id2) throw Error("\u9879\u76EE\u5DF2\u79FB\u52A8\u6216\u5220\u9664\uFF0C\u8BF7\u5237\u65B0\u9875\u9762");
+    if (op === "history" || op === "snapshot" || op === "read" && version2) {
+      await directory(history);
+      if (!legacy) await writeFile(join(history, ".gitignore"), "*\n", { flag: "wx" }).catch((err) => {
+        if (err.code !== "EEXIST") throw err;
+      });
+      await directory(dir);
+    }
     if (op === "history") return list(dir);
-    if (op === "read") return read(version2 ? join(dir, valid(version2) ? version2 + suffix : "invalid") : path);
+    if (op === "read") {
+      if (!version2) return old;
+      if (!valid(version2)) throw Error("\u65E0\u6548\u7248\u672C ID");
+      return read(join(dir, version2 + suffix));
+    }
     if (op === "rename") {
-      const old2 = await read(path);
-      const studio2 = { ...old2.studio, title: String(title || "\u672A\u547D\u540D\u9879\u76EE").slice(0, 60), updated: Date.now() };
-      await write(path, { ...old2, studio: studio2 });
+      const studio2 = { ...old.studio, title: titleOf(title), updated: Date.now() };
+      await createFile({ ...old, studio: studio2 }, path);
       return studio2;
     }
     if (op === "delete") {
-      await unlink(path).catch((err) => {
-        if (err.code !== "ENOENT") throw err;
-      });
+      await directory(history);
+      await unlink(path);
+      paths.delete(id2);
       await rm(dir, { recursive: true, force: true });
       return true;
     }
     if (!["save", "create", "snapshot"].includes(op) || data?.version !== 1 || typeof data.svg !== "string" || !Array.isArray(data.motions) || !Array.isArray(data.expressions) || !data.controls) throw Error("\u65E0\u6548\u7684\u9879\u76EE\u6587\u4EF6");
-    await mkdir(projects, { recursive: true });
-    const old = op === "create" ? null : await read(path);
     if (old && old.studio.revision !== revision) throw Error("\u5176\u4ED6\u7A97\u53E3\u5DF2\u66F4\u65B0\u6B64\u9879\u76EE\uFF0C\u8BF7\u5148\u5BFC\u51FA JSON \u5907\u4EFD\uFF0C\u518D\u5237\u65B0\u9875\u9762");
-    const studio = { id: id2, title: String(title || "\u672A\u547D\u540D\u9879\u76EE").slice(0, 60), revision: randomUUID(), updated: Date.now(), thumbnail };
-    async function snapshot(source, name) {
-      await mkdir(dir, { recursive: true });
-      const key = randomUUID();
-      await write(join(dir, key + suffix), { ...source, studio: { ...source.studio, id: key, label: name, updated: Date.now() } });
-    }
+    const studio = { id: id2, title: old?.studio.title ?? titleOf(title), revision: randomUUID(), updated: Date.now(), thumbnail };
     if (op === "snapshot") {
-      await snapshot({ ...data, studio }, String(label2 || "\u624B\u52A8\u4FDD\u5B58").slice(0, 80));
+      const key = randomUUID();
+      await write(join(dir, key + suffix), { ...data, studio: { ...studio, id: key, label: String(label2 || "\u624B\u52A8\u4FDD\u5B58").slice(0, 80) } });
       return old.studio;
     }
-    await write(path, { ...data, studio });
+    if (old) await write(path, { ...data, studio });
+    else await createFile({ ...data, studio });
     return studio;
   }
   let pending = Promise.resolve();
@@ -42043,7 +42115,8 @@ function projectStore(root = process.env.PERSONA_PROJECT_DIR || join(homedir(), 
 import { fork, spawn } from "node:child_process";
 import { fileURLToPath } from "node:url";
 var defaultPort = 4388;
-var serviceId = defaultPort === 4388 ? `persona-studio/package/${"1.9.0"}` : "persona-studio/workspace";
+var runtime = defaultPort === 4388 ? `persona-studio/package/${"1.10.0"}` : "persona-studio/workspace";
+var serviceId = `${runtime}/${workspaceId}`;
 async function inspect(port2) {
   const host2 = `127.0.0.1:${port2}`;
   const url3 = `http://${host2}/`;
@@ -42058,14 +42131,15 @@ async function inspect(port2) {
 async function locate() {
   const port2 = Number(process.env.PERSONA_PORT || defaultPort);
   if (!Number.isInteger(port2) || port2 < 1 || port2 > 65535) throw Error("PERSONA_PORT \u5FC5\u987B\u662F 1 \u5230 65535 \u4E4B\u95F4\u7684\u6574\u6570");
-  const ports = port2 === defaultPort ? [port2, port2 + 1e3] : [port2];
+  const fallback = 18e3 + parseInt(workspaceId.slice(0, 8), 16) % 2e4;
+  const ports = process.env.PERSONA_PORT ? [port2] : [port2, fallback, fallback + 2e4];
   const results = await Promise.all(ports.map(inspect));
   const chosen = results.find((item) => item?.running) || results.find(Boolean);
   if (!chosen) throw Error(`\u7AEF\u53E3 ${ports.join("\u3001")} \u5DF2\u88AB\u5176\u4ED6\u670D\u52A1\u5360\u7528\uFF0C\u8BF7\u8BBE\u7F6E PERSONA_PORT`);
   return chosen;
 }
 function startBackground(entry, port2) {
-  return new Promise((resolve, reject) => {
+  return new Promise((resolve2, reject) => {
     const child = fork(fileURLToPath(entry), ["--serve"], {
       env: { ...process.env, PERSONA_PORT: String(port2) },
       execArgv: [],
@@ -42080,7 +42154,7 @@ function startBackground(entry, port2) {
       if (child.connected) child.disconnect();
       child.unref();
       if (err) reject(err);
-      else resolve();
+      else resolve2();
     }
     child.once("error", finish);
     child.once("exit", (code) => finish(Error(`\u672C\u5730\u670D\u52A1\u542F\u52A8\u5931\u8D25 (${code})`)));
@@ -42091,9 +42165,9 @@ function openBrowser(url3, { waitForExit = false } = {}) {
   const [command, ...args] = process.platform === "darwin" ? ["open", url3] : process.platform === "win32" ? ["rundll32.exe", "url.dll,FileProtocolHandler", url3] : ["xdg-open", url3];
   const child = spawn(command, args, { stdio: "ignore", windowsHide: true, detached: true });
   if (!waitForExit) child.unref();
-  return new Promise((resolve, reject) => {
+  return new Promise((resolve2, reject) => {
     child.once("error", reject);
-    child.once("exit", (code) => code === 0 ? resolve() : reject(Error("\u7CFB\u7EDF\u6D4F\u89C8\u5668\u672A\u6253\u5F00")));
+    child.once("exit", (code) => code === 0 ? resolve2() : reject(Error("\u7CFB\u7EDF\u6D4F\u89C8\u5668\u672A\u6253\u5F00")));
   });
 }
 
@@ -42103,8 +42177,8 @@ var files = /* @__PURE__ */ new Map([["/", "../studio.html"], ["/canvas.mjs", "c
 for (const file2 of ["timeline.mjs", "editor.mjs", "example.mjs", "studio.css", "exports.mjs", "encoders.mjs"]) files.set("/" + file2, file2);
 files.set("/persona-mcp/screen.css", "screen.css");
 files.set("/persona-mcp/palette.js", "palette.js");
-for (const filename of await readdir2(new URL("./assets/", import.meta.url))) {
-  if (/^[a-z-]+\.(svg|png)$/.test(filename)) files.set("/persona-mcp/assets/" + filename, "assets/" + filename);
+for (const filename2 of await readdir2(new URL("./assets/", import.meta.url))) {
+  if (/^[a-z-]+\.(svg|png)$/.test(filename2)) files.set("/persona-mcp/assets/" + filename2, "assets/" + filename2);
 }
 async function bridge({ open: open2 = openBrowser } = {}) {
   const projects = projectStore();
@@ -42188,12 +42262,12 @@ async function bridge({ open: open2 = openBrowser } = {}) {
     }
     if (active?.readyState !== import_websocket.default.OPEN) throw Error("\u8BF7\u5728\u672C\u673A\u6D4F\u89C8\u5668\u6253\u5F00 " + url2 + "\uFF0C\u7B49\u753B\u5E03\u663E\u793A\u5DF2\u8FDE\u63A5");
     const id2 = randomUUID2();
-    return new Promise((resolve, reject) => {
+    return new Promise((resolve2, reject) => {
       function finish({ value, error: error62 }) {
         clearTimeout(timer);
         pending.delete(id2);
         if (error62) reject(Error(error62));
-        else resolve(value);
+        else resolve2(value);
       }
       const timer = setTimeout(() => finish({ error: "\u7B49\u5F85\u753B\u5E03\u54CD\u5E94\u8D85\u65F6\uFF0C\u8BF7\u68C0\u67E5 " + url2 }), responseMs);
       pending.set(id2, { socket: active, finish });
@@ -42208,6 +42282,7 @@ async function bridge({ open: open2 = openBrowser } = {}) {
     if (req.method === "HEAD" && req.url === "/health") return res.writeHead(204, { "X-Persona-Studio": serviceId }).end();
     try {
       if (req.method === "POST" && req.url === "/projects" && req.headers.origin === url2.slice(0, -1) && req.headers["content-type"] === "application/json") {
+        if (req.headers["x-bot-workspace"] !== workspaceId) return res.writeHead(409).end(JSON.stringify({ error: "\u5DE5\u4F5C\u533A\u5DF2\u5207\u6362\uFF0C\u8BF7\u91CD\u65B0\u6253\u5F00\u753B\u5E03" }));
         const chunks = [];
         let bytes = 0;
         for await (const chunk of req) {
@@ -42225,11 +42300,11 @@ async function bridge({ open: open2 = openBrowser } = {}) {
         }
         let text2 = await readFile2(file2, "utf8");
         const html = req.url === "/";
-        if (html) text2 = text2.replace("</html>", '<script type="module" src="/canvas.mjs"></script></html>');
+        if (html) text2 = text2.replace("<html ", `<html data-workspace="${workspaceId}" `).replace("</html>", '<script type="module" src="/canvas.mjs"></script></html>');
         res.setHeader("Content-Type", (html ? "text/html" : req.url.endsWith(".css") ? "text/css" : "text/javascript") + "; charset=utf-8");
         return res.end(text2);
       }
-      if (req.url === "/command" && req.method === "POST" && !req.headers.origin && req.headers["x-persona-client"] === "stdio") {
+      if (req.url === "/command" && (!req.headers["x-bot-workspace"] || req.headers["x-bot-workspace"] === workspaceId) && req.method === "POST" && !req.headers.origin && req.headers["x-persona-client"] === "stdio") {
         const chunks = [];
         let bytes = 0;
         for await (const chunk of req) {
@@ -42248,11 +42323,11 @@ async function bridge({ open: open2 = openBrowser } = {}) {
     }
   });
   server.on("upgrade", (req, socket, head) => {
-    if (req.headers.host !== host || req.url !== "/canvas" || req.headers.origin !== url2.slice(0, -1)) return socket.destroy();
+    if (req.headers.host !== host || req.url !== `/canvas/${workspaceId}` || req.headers.origin !== url2.slice(0, -1)) return socket.destroy();
     sockets.handleUpgrade(req, socket, head, (ws) => sockets.emit("connection", ws));
   });
   try {
-    await new Promise((resolve, reject) => server.once("error", reject).listen(port, "127.0.0.1", resolve));
+    await new Promise((resolve2, reject) => server.once("error", reject).listen(port, "127.0.0.1", resolve2));
   } catch (err) {
     if (err.code !== "EADDRINUSE") throw err;
     return null;
@@ -42265,7 +42340,7 @@ async function bridge({ open: open2 = openBrowser } = {}) {
 async function relay(name, args) {
   const response = await fetch(url2 + "command", {
     method: "POST",
-    headers: { "X-Persona-Client": "stdio", "Content-Type": "application/json" },
+    headers: { "X-Bot-Workspace": workspaceId, "X-Persona-Client": "stdio", "Content-Type": "application/json" },
     body: JSON.stringify({ name, args }),
     redirect: "error",
     signal: AbortSignal.timeout(12e3)
@@ -42281,7 +42356,7 @@ import { text } from "node:stream/consumers";
 // package.json
 var package_default = {
   name: "avatar-animator",
-  version: "1.9.0",
+  version: "1.10.0",
   exports: {
     ".": "./index.js"
   },

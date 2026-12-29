@@ -236,7 +236,7 @@ Mantén la forma y el color. Elige cada gesto en **Export → GIF**. Haz clic pa
 
 ## Primeros pasos
 
-Necesitas [Node.js 22+](https://nodejs.org/), un navegador moderno y un agente de IA que pueda ejecutar comandos locales.
+Necesitas [Node.js 22.20+](https://nodejs.org/) + [Git](https://git-scm.com/), un navegador moderno y un agente de IA que pueda ejecutar comandos locales.
 
 **1. Instala la habilidad desde el directorio del proyecto**
 
@@ -246,7 +246,9 @@ npx skills add javaon0120/bot-avatar-lab
 
 En la terminal, elige **Project** o **Global**. **Universal** incluye Codex, Cursor, OpenCode y Gemini CLI. Selecciona otros agentes como Claude Code con la barra espaciadora y confirma con Enter.
 
-[Descargar v1.9.0](https://github.com/javaon0120/bot-avatar-lab/releases/tag/v1.9.0) · [OpenCode ZIP](https://github.com/javaon0120/bot-avatar-lab/releases/download/v1.9.0/Bot-Avatar-Lab-v1.9.0.zip) · [Plugin ZIP](https://github.com/javaon0120/bot-avatar-lab/releases/download/v1.9.0/avatar-animator-plugin-v1.9.0.zip)
+Si no tienes Git o falla la clonación, descomprime el [ZIP de la skill](https://github.com/javaon0120/bot-avatar-lab/releases/download/v1.10.0/bot-avatar-lab-skill-v1.10.0.zip) y copia `avatar-animator` en `.agents/skills/` del proyecto (`.claude/skills/` para Claude Code).
+
+[Descargar v1.10.0](https://github.com/javaon0120/bot-avatar-lab/releases/tag/v1.10.0) · [OpenCode ZIP](https://github.com/javaon0120/bot-avatar-lab/releases/download/v1.10.0/Bot-Avatar-Lab-v1.10.0.zip) · [Plugin ZIP](https://github.com/javaon0120/bot-avatar-lab/releases/download/v1.10.0/avatar-animator-plugin-v1.10.0.zip)
 
 **2. Abre el lienzo en una nueva sesión del agente en ese proyecto**
 
@@ -260,7 +262,7 @@ Si el navegador no se abre, visita la URL local que devuelve el agente.
 
 ## Documentación
 
-[Referencia en inglés](skills/avatar-animator/SKILL.md) · [Guía en chino](skills/avatar-animator/README.md) · [skills.sh](https://skills.sh/javaon0120/bot-avatar-lab/avatar-animator) · [Informar de un problema](https://github.com/javaon0120/bot-avatar-lab/issues)
+[Referencia en inglés](skills/avatar-animator/SKILL.md) · [Guía en chino](skills/avatar-animator/README.md) · [Informar de un problema](https://github.com/javaon0120/bot-avatar-lab/issues)
 
 <details>
 <summary>Clientes compatibles y configuración local</summary>

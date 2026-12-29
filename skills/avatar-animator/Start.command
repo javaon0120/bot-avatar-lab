@@ -1,6 +1,7 @@
 #!/bin/zsh
 set -eu
 cd -- "${0:A:h}"
+export BOT_AVATAR_WORKSPACE="${BOT_AVATAR_WORKSPACE:-$PWD}"
 if [[ -d plugins/avatar-animator/persona-mcp ]]; then
   cd plugins/avatar-animator
 fi
