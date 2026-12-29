@@ -262,7 +262,7 @@ Falls sich der Browser nicht öffnet, rufe die lokale URL auf, die der Agent zur
 
 ## Dokumentation
 
-[Skill-Referenz auf Englisch](skills/avatar-animator/SKILL.md) · [Anleitung auf Chinesisch](skills/avatar-animator/README.md) · [Problem melden](https://github.com/javaon0120/bot-avatar-lab/issues)
+[Skill-Referenz auf Englisch](skills/avatar-animator/SKILL.md) · [Anleitung auf Chinesisch](skills/avatar-animator/README.md) · [skills.sh](https://skills.sh/javaon0120/bot-avatar-lab/avatar-animator) · [Problem melden](https://github.com/javaon0120/bot-avatar-lab/issues)
 
 <details>
 <summary>Kompatible Clients und lokale Einrichtung</summary>

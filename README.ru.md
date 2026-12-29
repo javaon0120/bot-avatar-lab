@@ -262,7 +262,7 @@ npx skills add javaon0120/bot-avatar-lab
 
 ## Документация
 
-[Справочник на английском](skills/avatar-animator/SKILL.md) · [Руководство на китайском](skills/avatar-animator/README.md) · [Сообщить о проблеме](https://github.com/javaon0120/bot-avatar-lab/issues)
+[Справочник на английском](skills/avatar-animator/SKILL.md) · [Руководство на китайском](skills/avatar-animator/README.md) · [skills.sh](https://skills.sh/javaon0120/bot-avatar-lab/avatar-animator) · [Сообщить о проблеме](https://github.com/javaon0120/bot-avatar-lab/issues)
 
 <details>
 <summary>Совместимые клиенты и настройка</summary>

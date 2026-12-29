@@ -262,7 +262,7 @@ npx skills add javaon0120/bot-avatar-lab
 
 ## 文件
 
-[技能說明（英文）](skills/avatar-animator/SKILL.md) · [中文使用指南](skills/avatar-animator/README.md) · [報告問題](https://github.com/javaon0120/bot-avatar-lab/issues)
+[技能說明（英文）](skills/avatar-animator/SKILL.md) · [中文使用指南](skills/avatar-animator/README.md) · [skills.sh](https://skills.sh/javaon0120/bot-avatar-lab/avatar-animator) · [報告問題](https://github.com/javaon0120/bot-avatar-lab/issues)
 
 <details>
 <summary>相容的用戶端與本機設定</summary>

@@ -262,7 +262,7 @@ If the browser doesn’t open automatically, follow the local URL your agent ret
 
 ## Documentation
 
-[Skill reference](skills/avatar-animator/SKILL.md) · [中文指南](skills/avatar-animator/README.md) · [Report an issue](https://github.com/javaon0120/bot-avatar-lab/issues)
+[Skill reference](skills/avatar-animator/SKILL.md) · [中文指南](skills/avatar-animator/README.md) · [skills.sh](https://skills.sh/javaon0120/bot-avatar-lab/avatar-animator) · [Report an issue](https://github.com/javaon0120/bot-avatar-lab/issues)
 
 <details>
 <summary>Compatible clients and local setup</summary>

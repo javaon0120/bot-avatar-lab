@@ -262,7 +262,7 @@ Si le navigateur ne s’ouvre pas, suivez l’URL locale fournie par l’agent.
 
 ## Documentation
 
-[Référence en anglais](skills/avatar-animator/SKILL.md) · [Guide en chinois](skills/avatar-animator/README.md) · [Signaler un problème](https://github.com/javaon0120/bot-avatar-lab/issues)
+[Référence en anglais](skills/avatar-animator/SKILL.md) · [Guide en chinois](skills/avatar-animator/README.md) · [skills.sh](https://skills.sh/javaon0120/bot-avatar-lab/avatar-animator) · [Signaler un problème](https://github.com/javaon0120/bot-avatar-lab/issues)
 
 <details>
 <summary>Clients compatibles et configuration locale</summary>

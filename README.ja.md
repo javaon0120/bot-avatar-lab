@@ -262,7 +262,7 @@ Git がない場合やクローンに失敗した場合は、[Skill ZIP](https:/
 
 ## ドキュメント
 
-[スキル仕様（英語）](skills/avatar-animator/SKILL.md) · [操作ガイド（中国語）](skills/avatar-animator/README.md) · [問題を報告](https://github.com/javaon0120/bot-avatar-lab/issues)
+[スキル仕様（英語）](skills/avatar-animator/SKILL.md) · [操作ガイド（中国語）](skills/avatar-animator/README.md) · [skills.sh](https://skills.sh/javaon0120/bot-avatar-lab/avatar-animator) · [問題を報告](https://github.com/javaon0120/bot-avatar-lab/issues)
 
 <details>
 <summary>対応クライアントとローカル設定</summary>

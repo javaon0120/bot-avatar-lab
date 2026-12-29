@@ -262,7 +262,7 @@ Git이 없거나 복제에 실패하면 [Skill ZIP](https://github.com/javaon012
 
 ## 문서
 
-[스킬 설명서(영어)](skills/avatar-animator/SKILL.md) · [사용 안내서(중국어)](skills/avatar-animator/README.md) · [문제 신고](https://github.com/javaon0120/bot-avatar-lab/issues)
+[스킬 설명서(영어)](skills/avatar-animator/SKILL.md) · [사용 안내서(중국어)](skills/avatar-animator/README.md) · [skills.sh](https://skills.sh/javaon0120/bot-avatar-lab/avatar-animator) · [문제 신고](https://github.com/javaon0120/bot-avatar-lab/issues)
 
 <details>
 <summary>지원 클라이언트와 로컬 설정</summary>
